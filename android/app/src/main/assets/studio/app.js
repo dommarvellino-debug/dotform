@@ -118,9 +118,9 @@ function loadState() {
   };
 }
 
-function save() {
+function save(notify) {
   localStorage.setItem('dotform-widget', JSON.stringify(state));
-  window.DotformBridge?.save?.(JSON.stringify(state));
+  if (notify) window.DotformBridge?.save?.(JSON.stringify(state), true);
 }
 
 const widget = $('#widget');
@@ -434,11 +434,21 @@ $('#add-event').addEventListener('click', () => {
 $('[data-timer-option="label"]').addEventListener('change', e => { state.timer.label = e.target.checked; save(); render(); });
 
 $('#add-widget').addEventListener('click', () => {
-  save();
+  save(true);
   const toast = $('#toast');
   toast.textContent = window.DotformBridge ? 'Widget design saved to your phone' : 'Widget design saved in this browser';
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2200);
+});
+$('#add-widget-phone').addEventListener('click', () => {
+  if (window.DotformBridge?.addWidget) {
+    window.DotformBridge.addWidget();
+  } else {
+    const toast = $('#toast');
+    toast.textContent = 'Add it from your home screen: long-press → Widgets → Dotform';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
 });
 
 syncControls();

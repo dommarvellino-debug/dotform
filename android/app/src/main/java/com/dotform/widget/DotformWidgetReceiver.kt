@@ -43,16 +43,22 @@ class DotformWidgetReceiver : GlanceAppWidgetReceiver() {
         }
 
         private fun scheduleTick(context: Context, intervalMs: Long) {
-            val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val ids = AppWidgetManager.getInstance(context).getAppWidgetIds(
+                ComponentName(context, DotformWidgetReceiver::class.java)
+            )
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             val pending = PendingIntent.getBroadcast(
                 context,
                 1,
                 Intent(context, DotformWidgetReceiver::class.java).apply {
                     action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                    if (ids.isNotEmpty()) {
+                        putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+                    }
                 },
                 flags
             )
+            val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             runCatching {
                 alarm.setInexactRepeating(
                     AlarmManager.ELAPSED_REALTIME,

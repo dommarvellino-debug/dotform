@@ -41,6 +41,8 @@ import androidx.glance.unit.ColorProvider
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class DotformGlanceWidget : GlanceAppWidget() {
 
@@ -62,7 +64,7 @@ class DotformGlanceWidget : GlanceAppWidget() {
         val weather = WidgetPrefs.loadWeather(context)
         val now = Date()
         val events = if (design.type == "calendar") {
-            CalendarReader.nextEvents(context, 5).ifEmpty { design.events }
+            withContext(Dispatchers.IO) { CalendarReader.nextEvents(context, 5) }.ifEmpty { design.events }
         } else emptyList()
 
         provideContent {

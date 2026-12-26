@@ -146,9 +146,9 @@ class ConfigActivity : Activity() {
 
     private inner class DotformBridge {
         @JavascriptInterface
-        fun save(designJson: String) {
+        fun save(designJson: String, finish: Boolean) {
             applyDesign(designJson)
-            runOnUiThread { finishConfiguration() }
+            if (finish) runOnUiThread { finishConfiguration() }
         }
 
         @JavascriptInterface
@@ -163,6 +163,15 @@ class ConfigActivity : Activity() {
         @JavascriptInterface
         fun setCity(city: String): Boolean =
             DotformWidgetReceiver.refreshWeatherForCity(this@ConfigActivity, city)
+
+        @JavascriptInterface
+        fun addWidget() {
+            if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                finishConfiguration()
+            } else {
+                Toast.makeText(this@ConfigActivity, "No widget pending — long-press your home screen → Widgets → Dotform to add it", Toast.LENGTH_LONG).show()
+            }
+        }
 
         @JavascriptInterface
         fun useMyLocation() {

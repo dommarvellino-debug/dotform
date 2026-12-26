@@ -109,6 +109,8 @@ Open [`index.html`](index.html) directly in any modern browser — no install, b
 
 The browser preview is a **design preview**, not an installed widget. Clock updates live; weather is sample data in the browser (real weather is used in the Android and iOS widgets). When the studio runs inside the Android app, `app.js` detects `window.DotformBridge` and sends designs to native storage plus weather/location/calendar hooks.
 
+When the studio is opened inside the Android configurator, edits are kept in the studio while you customize (it no longer force-closes). The **Save widget design** button pushes the design to native storage; the **Add widget on screen** button finishes the pending widget placement when the configurator was opened through the widget picker.
+
 ---
 
 ## Customization options
