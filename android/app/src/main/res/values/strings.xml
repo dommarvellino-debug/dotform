@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Dotform</string>
+    <string name="widget_name">Dotform widget</string>
+    <string name="widget_description">A quiet clock, date and weather widget.</string>
+</resources>

@@ -1,0 +1,54 @@
+name: Dotform
+options:
+  bundleIdPrefix: com.dotform
+  deploymentTarget:
+    iOS: 17.0
+  xcodeVersion: "16.0"
+
+targets:
+  Dotform:
+    type: application
+    sources:
+      - path: Dotform
+      - path: Shared
+      - path: Shared/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dotform.widget
+        INFOPLIST_KEY_CFBundleDisplayName: Dotform
+        INFOPLIST_KEY_NSCalendarsUsageDescription: "Dotform reads your upcoming events to show them on the calendar widget."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Choose an image to pixelate on your Dotform widget."
+        SWIFT_VERSION: 5.10
+        GENERATE_INFOPLIST_FILE: YES
+      debug:
+        CODE_SIGN_STYLE: Automatic
+      release:
+        CODE_SIGN_STYLE: Automatic
+
+  DotformWidget:
+    type: app-extension
+    sources:
+      - path: DotformWidget
+      - path: Shared
+      - path: Shared/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dotform.widget.Widget
+        SWIFT_VERSION: 5.10
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+      debug:
+        CODE_SIGN_STYLE: Automatic
+      release:
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  Dotform:
+    build:
+      targets:
+        Dotform: all
+        DotformWidget: all
+    run:
+      target: Dotform

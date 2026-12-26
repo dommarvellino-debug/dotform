@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f4f1" />
+  <title>Dotform – Widget studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Dotform home"><span class="brand-mark">d<span>•</span></span><span>dotform</span></a>
+    <div class="top-actions"><span class="saved"><i></i> Saved locally</span><button class="icon-btn" aria-label="More options">···</button></div>
+  </header>
+  <main class="studio">
+    <section class="intro"><p class="kicker">YOUR HOME SCREEN, REFINED</p><h1>A little more<br>room to breathe.</h1><p class="subhead">Make a widget that keeps the useful things close<br class="desktop"> and everything else out of the way.</p></section>
+    <section class="workspace" aria-label="Widget editor">
+      <div class="preview-column">
+        <div class="section-heading"><h2>Preview</h2><span id="size-label">MEDIUM – 2 × 2</span></div>
+        <div class="phone-stage">
+          <div class="phone" id="phone">
+            <div class="phone-status"><span>9:41</span><span class="status-icons">••• ▰ ▮</span></div>
+            <div class="homescreen-label">Tuesday, December 26</div>
+            <div class="widget" id="widget" data-type="clock" data-size="medium"></div>
+            <div class="app-dots"><span>◉</span><span>⌘</span><span>◈</span><span>◉</span></div>
+            <div class="dock"><span>◉</span><span>✳</span><span>◉</span><span>◉</span></div>
+          </div>
+        </div>
+        <div class="preview-note"><span class="note-mark">+</span><span>Your widget updates as you make changes.</span></div>
+      </div>
+      <aside class="controls">
+        <div class="section-heading"><h2>Make it yours</h2><span>05 TYPES</span></div>
+
+        <div class="control-group">
+          <div class="control-title"><h3>Widget type</h3><span>Pick a purpose</span></div>
+          <div class="type-options" role="group" aria-label="Widget type">
+            <button class="type-option selected" data-type="clock"><span class="type-glyph">◷</span><span>Clock</span></button>
+            <button class="type-option" data-type="notes"><span class="type-glyph">≡</span><span>Notes</span></button>
+            <button class="type-option" data-type="calendar"><span class="type-glyph">▦</span><span>Calendar</span></button>
+            <button class="type-option" data-type="timer"><span class="type-glyph">◔</span><span>Timer</span></button>
+            <button class="type-option" data-type="pixel"><span class="type-glyph">▚</span><span>Pixel</span></button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><h3>Widget size</h3><span>Choose a layout</span></div>
+          <div class="size-options" role="group" aria-label="Widget size">
+            <button class="size-option" data-size="small"><span class="mini-widget small-mini"><i></i><b></b></span><span>Small</span></button>
+            <button class="size-option selected" data-size="medium"><span class="mini-widget medium-mini"><i></i><b></b></span><span>Medium</span></button>
+            <button class="size-option" data-size="large"><span class="mini-widget large-mini"><i></i><b></b></span><span>Large</span></button>
+          </div>
+        </div>
+
+        <!-- Clock controls -->
+        <div class="type-panel" data-panel="clock">
+          <div class="control-group features">
+            <div class="control-title"><h3>Show on widget</h3><span>Keep what matters</span></div>
+            <label class="toggle-row"><span class="feature-icon clock-icon">◷</span><span class="feature-copy"><b>Clock</b><small>Local time</small></span><input type="checkbox" checked data-feature="clock"><span class="switch"></span></label>
+            <label class="toggle-row"><span class="feature-icon date-icon">▦</span><span class="feature-copy"><b>Date</b><small>Day and month</small></span><input type="checkbox" checked data-feature="date"><span class="switch"></span></label>
+            <label class="toggle-row"><span class="feature-icon weather-icon">☀</span><span class="feature-copy"><b>Weather</b><small>Current conditions</small></span><input type="checkbox" checked data-feature="weather"><span class="switch"></span></label>
+          </div>
+          <div class="control-group">
+            <div class="control-title"><h3>Clock style</h3><span>Make it yours</span></div>
+            <div class="segmented" role="group" aria-label="Time format">
+              <button data-clock-format="24" class="selected">24 HOUR</button>
+              <button data-clock-format="12">12 HOUR</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Clock font">
+              <button data-clock-font="mono" class="selected">MONO</button>
+              <button data-clock-font="sans">SANS</button>
+              <button data-clock-font="bold">BOLD</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Clock alignment">
+              <button data-clock-align="left" class="selected">LEFT</button>
+              <button data-clock-align="center">CENTER</button>
+            </div>
+            <label class="toggle-row compact"><span class="feature-copy"><b>Seconds</b><small>Show ticking seconds</small></span><input type="checkbox" data-clock-option="seconds"><span class="switch"></span></label>
+            <label class="toggle-row compact"><span class="feature-copy"><b>Blink colon</b><small>Subtle pulse</small></span><input type="checkbox" checked data-clock-option="blink"><span class="switch"></span></label>
+          </div>
+        </div>
+
+        <!-- Notes controls -->
+        <div class="type-panel" data-panel="notes" hidden>
+          <div class="control-group">
+            <div class="control-title"><h3>Your note</h3><span>Stays on the widget</span></div>
+            <input id="note-title" class="text-input" type="text" maxlength="28" placeholder="Title (optional)" value="Today" />
+            <textarea id="note-body" class="text-area" maxlength="220" rows="5" placeholder="Write something worth keeping close…">Pick up oat milk
+Call Sam at 4
+Water the plants</textarea>
+            <label class="toggle-row compact"><span class="feature-copy"><b>Show title</b><small>Label above the note</small></span><input type="checkbox" checked data-note-option="title"><span class="switch"></span></label>
+          </div>
+        </div>
+
+        <!-- Calendar controls -->
+        <div class="type-panel" data-panel="calendar" hidden>
+          <div class="control-group">
+            <div class="control-title"><h3>Up next</h3><span>Preview events</span></div>
+            <p class="hint">On your phone this reads real calendar events. Here you can edit the preview entries.</p>
+            <div id="event-list" class="event-list"></div>
+            <button id="add-event" class="ghost-button">+ Add event</button>
+            <label class="toggle-row compact"><span class="feature-copy"><b>Show date header</b><small>Day and month</small></span><input type="checkbox" checked data-calendar-option="header"><span class="switch"></span></label>
+          </div>
+        </div>
+
+        <!-- Timer controls -->
+        <div class="type-panel" data-panel="timer" hidden>
+          <div class="control-group">
+            <div class="control-title"><h3>Countdown</h3><span>Minutes : seconds</span></div>
+            <div class="timer-inputs">
+              <label><span>MIN</span><input id="timer-min" type="number" min="0" max="99" value="5" /></label>
+              <span class="timer-colon">:</span>
+              <label><span>SEC</span><input id="timer-sec" type="number" min="0" max="59" value="0" /></label>
+            </div>
+            <div class="timer-actions">
+              <button id="timer-start" class="ghost-button">START</button>
+              <button id="timer-pause" class="ghost-button">PAUSE</button>
+              <button id="timer-reset" class="ghost-button">RESET</button>
+            </div>
+            <label class="toggle-row compact"><span class="feature-copy"><b>Show label</b><small>"COUNTDOWN" above time</small></span><input type="checkbox" checked data-timer-option="label"><span class="switch"></span></label>
+          </div>
+        </div>
+
+        <!-- Pixel controls -->
+        <div class="type-panel" data-panel="pixel" hidden>
+          <div class="control-group">
+            <div class="control-title"><h3>Pixel canvas</h3><span>16 × 16</span></div>
+            <div class="pixel-editor">
+              <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="Pixel editor"></div>
+              <div class="pixel-tools">
+                <div id="pixel-palette" class="pixel-palette" role="group" aria-label="Pixel colors"></div>
+                <div class="pixel-buttons">
+                  <button id="pixel-clear" class="ghost-button">CLEAR</button>
+                  <button id="pixel-upload" class="ghost-button">UPLOAD IMAGE</button>
+                  <input id="pixel-file" type="file" accept="image/*" hidden />
+                </div>
+                <div class="pixel-presets" id="pixel-presets" role="group" aria-label="Pixel presets"></div>
+              </div>
+            </div>
+            <p class="hint">Tap cells to draw, upload any image to pixelate it, or pick a preset.</p>
+          </div>
+        </div>
+
+        <div class="control-group accent-group">
+          <div class="control-title"><h3>Accent</h3><span>A small signal</span></div>
+          <div class="swatches" role="group" aria-label="Accent color">
+            <button class="swatch active" data-color="#dfff4f" aria-label="Lime"><i></i></button>
+            <button class="swatch" data-color="#ff5a4f" aria-label="Red"><i></i></button>
+            <button class="swatch" data-color="#5fd7c2" aria-label="Mint"><i></i></button>
+            <button class="swatch" data-color="#f4f4f1" aria-label="White"><i></i></button>
+          </div>
+        </div>
+        <button class="add-button" id="add-widget"><span>+</span> Save widget design</button>
+        <p class="device-note"><span>i</span> Your design is saved in this browser.</p>
+      </aside>
+    </section>
+    <footer><span>DOTFORM / WIDGET STUDIO</span><span>MADE FOR THE EVERYDAY</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">Widget saved to your collection</div>
+  <script src="app.js"></script>
+</body>
+</html>
