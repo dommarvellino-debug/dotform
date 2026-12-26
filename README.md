@@ -10,6 +10,8 @@ Dotform started as a Nothing OS–inspired web prototype for designing a single 
 
 > **Want to install it right now?** Grab the APK from the [latest release](https://github.com/dommarvellino-debug/dotform/releases/latest) — no build tools needed.
 
+> ⚠️ **Status: under development.** The Android APK is debug-signed for direct sideloading (you may see an "unknown developer" warning). Features, settings, and the widget set may change between updates.
+
 ---
 
 ## Contents
